@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b19">
+<meta name="description" content="Pitra Universe - Aspiring Web Developer and Creative Portfolio">
+<title>PITRA.UNIVERSE | Web Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#070b19;
+  --panel:#10182c;
+  --blue:#70d4ff;
+  --purple:#ad91ff;
+  --text:#f4f6ff;
+  --muted:#a6b0ca;
+  --border:rgba(123,164,255,.2);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 15%,#172b58 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 65%,#281748 0%,transparent 40%),
+    #070b19;
+}
+
+#stars {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.15;transform:scale(.7)}
+  to {opacity:1;transform:scale(1.2)}
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+header {
+  position:fixed;
+  z-index:1000;
+  top:0;
+  left:0;
+  width:100%;
+  height:76px;
+  padding:0 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(7,11,25,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-family:'Orbitron',sans-serif;
+  font-weight:700;
+  color:var(--blue);
+  letter-spacing:2px;
+  font-size:17px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+nav a {
+  color:#c6cee2;
+  font-size:12px;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--blue);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-btn {
+  background:#16233d;
+  border:1px solid var(--border);
+  color:var(--blue);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+}
+
+section {
+  padding:110px 9%;
+  scroll-margin-top:70px;
+}
+
+.home {
+  min-height:100vh;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:50px;
+}
+
+.home-content {
+  max-width:600px;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(37px,6vw,67px);
+  line-height:1.25;
+  margin-bottom:20px;
+}
+
+.gradient {
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.home-description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  max-width:530px;
+  margin-bottom:30px;
+}
+
+.buttons {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:13px 23px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:600;
+  display:inline-block;
+  transition:.3s;
+}
+
+.primary {
+  background:linear-gradient(90deg,#438be5,#8761e8);
+  box-shadow:0 0 25px #6485ee44;
+  color:white;
+}
+
+.secondary {
+  border:1px solid var(--blue);
+  color:var(--blue);
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 25px #65c8ff55;
+}
+
+.visual {
+  width:340px;
+  flex-shrink:0;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.orbit {
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid #79caff55;
+  border-radius:50%;
+  animation:rotate 18s linear infinite;
+}
+
+.orbit::before {
+  content:"✦";
+  position:absolute;
+  top:12px;
+  left:50%;
+  color:var(--blue);
+}
+
+@keyframes rotate {
+  to {transform:rotate(360deg)}
+}
+
+.character {
+  width:285px;
+  height:340px;
+  border-radius:48% 48% 25% 25%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#293c72,#11172f 70%);
+  border:1px solid #7bcaff77;
+  box-shadow:0 0 45px #698aff44;
+  animation:float 4s ease-in-out infinite;
+}
+
+.character img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+@keyframes float {
+  50% {transform:translateY(-15px)}
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading h2 {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(24px,4vw,34px);
+  margin-bottom:12px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:35px;
+  align-items:center;
+  max-width:900px;
+  margin:auto;
+}
+
+.profile {
+  height:250px;
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#24365d,#19132f);
+  border:1px solid var(--border);
+}
+
+.profile img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.about-text {
+  color:#b8c2db;
+  font-size:13px;
+  line-height:2.1;
+}
+
+.about-text h3 {
+  color:var(--blue);
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+.about-text p {
+  margin-bottom:12px;
+}
+
+.tag-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.tag-list span {
+  border:1px solid var(--border);
+  background:#17223b;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:10px;
+  color:var(--blue);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:linear-gradient(145deg,#121c35,#0c1122);
+  border:1px solid var(--border);
+  padding:27px;
+  border-radius:18px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:var(--blue);
+  box-shadow:0 10px 30px #5d83ff22;
+}
+
+.card-icon {
+  font-size:30px;
+  margin-bottom:18px;
+}
+
+.card h3 {
+  font-size:16px;
+  color:var(--blue);
+  margin-bottom:12px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.skills {
+  max-width:750px;
+  margin:auto;
+}
+
+.skill {
+  margin-bottom:23px;
+}
+
+.skill-label {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:9px;
+  font-size:12px;
+}
+
+.skill-label span:last-child {
+  color:var(--blue);
+}
+
+.bar {
+  height:7px;
+  background:#242d49;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.fill {
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  transition:width 1.5s ease;
+}
+
+.journey {
+  max-width:750px;
+  margin:auto;
+  border-left:2px solid #638cdb66;
+  padding-left:27px;
+}
+
+.journey-item {
+  position:relative;
+  margin-bottom:30px;
+}
+
+.journey-item::before {
+  content:"";
+  position:absolute;
+  left:-34px;
+  top:5px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 15px var(--blue);
+}
+
+.journey-item h3 {
+  font-size:15px;
+  color:var(--blue);
+  margin-bottom:8px;
+}
+
+.journey-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.project-card {
+  overflow:hidden;
+  padding:0;
+}
+
+.project-image {
+  height:150px;
+  background:linear-gradient(135deg,#1c3262,#39245f);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:55px;
+}
+
+.project-info {
+  padding:23px;
+}
+
+.project-info h3 {
+  margin-bottom:9px;
+  color:var(--blue);
+}
+
+.project-info p {
+  margin-bottom:17px;
+}
+
+.project-link {
+  color:var(--purple);
+  font-size:11px;
+}
+
+.contact-box {
+  max-width:650px;
+  margin:auto;
+  text-align:center;
+  background:linear-gradient(145deg,#131e39,#0b1021);
+  padding:40px 25px;
+  border:1px solid var(--border);
+  border-radius:22px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin:15px 0 25px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 15px;
+  text-align:center;
+  color:#8490ac;
+  font-size:11px;
+  line-height:2;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:900px) {
+  header {padding:0 5%}
+  nav {gap:13px}
+  nav a {font-size:10px}
+  .visual {width:280px}
+  .orbit {width:280px;height:280px}
+  .character {width:230px;height:290px}
+}
+
+@media(max-width:700px) {
+  header {height:68px}
+  .logo {font-size:14px}
+  .menu-btn {display:block}
+
+  nav {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:5%;
+    right:5%;
+    padding:22px;
+    background:#101a32;
+    border:1px solid var(--border);
+    border-radius:15px;
+    flex-direction:column;
+  }
+
+  nav.active {display:flex}
+  nav a {font-size:13px}
+
+  section {padding:85px 7%}
+
+  .home {
+    padding-top:120px;
+    flex-direction:column-reverse;
+    justify-content:center;
+    text-align:center;
+    gap:40px;
+  }
+
+  .visual {width:250px}
+  .orbit {width:250px;height:250px}
+  .character {width:205px;height:255px}
+
+  .buttons {justify-content:center}
+  .home-description {font-size:12px}
+
+  .about-grid {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .profile {
+    width:190px;
+    height:210px;
+    margin:auto;
+  }
+
+  .tag-list {justify-content:center}
+  .about-text {text-align:left}
+  .cards {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header>
+  <div class="logo">PITRA.UNIVERSE</div>
+
+  <nav id="nav">
+    <a href="#home" data-id="Home" data-en="Home">Home</a>
+    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a>
+    <a href="#services" data-id="Layanan" data-en="Services">Layanan</a>
+    <a href="#projects" data-id="Proyek" data-en="Projects">Proyek</a>
+    <a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="lang-btn" onclick="changeLanguage()">ID / EN</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+  <div class="home-content reveal">
+
+    <div class="eyebrow"
+      data-id="SELAMAT DATANG DI UNIVERSE-KU"
+      data-en="WELCOME TO MY UNIVERSE">
+      SELAMAT DATANG DI UNIVERSE-KU
+    </div>
+
+    <h1>
+      <span data-id="HALO, AKU" data-en="HELLO, I'M">HALO, AKU</span><br>
+      <span class="gradient">PITRA</span>
+    </h1>
+
+    <div style="font-size:14px;color:#b4c4e5;margin-bottom:17px">
+      <span data-id="Calon Web Developer" data-en="Aspiring Web Developer">
+        Calon Web Developer
+      </span>
+    </div>
+
+    <p class="home-description"
+      data-id="Aku sedang menjelajahi dunia teknologi dan membangun pengalaman melalui pengembangan website. Setiap ide adalah awal dari sebuah karya digital."
+      data-en="I am exploring the world of technology and building experience through web development. Every idea is the beginning of a digital creation.">
+      Aku sedang menjelajahi dunia teknologi dan membangun pengalaman melalui pengembangan website. Setiap ide adalah awal dari sebuah karya digital.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary"
+        data-id="LIHAT KARYAKU ↗"
+        data-en="VIEW MY WORK ↗">LIHAT KARYAKU ↗</a>
+
+      <a href="#contact" class="btn secondary"
+        data-id="HUBUNGI AKU"
+        data-en="CONTACT ME">HUBUNGI AKU</a>
+    </div>
+  </div>
+
+  <div class="visual reveal">
+    <div class="orbit"></div>
+    <div class="character">
+      <img src="karakter.png" alt="Karakter ilustrasi Pitra">
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-heading reveal">
+    <h2>ABOUT <span class="gradient">ME</span></h2>
+    <p data-id="Kenali cerita di balik PITRA.UNIVERSE"
+       data-en="Discover the story behind PITRA.UNIVERSE">
+       Kenali cerita di balik PITRA.UNIVERSE
+    </p>
+  </div>
+
+  <div class="about-grid reveal">
+
+    <div class="profile">
+      <img src="profile.jpg" alt="Foto profil Pitra">
+    </div>
+
+    <div class="about-text">
+      <h3 data-id="Halo, aku Pitra!" data-en="Hello, I'm Pitra!">
+        Halo, aku Pitra!
+      </h3>
+
+      <p
+        data-id="Aku adalah seorang pembelajar yang tertarik pada teknologi, kreativitas, dan pengembangan website."
+        data-en="I am a learner interested in technology, creativity, and web development.">
+        Aku adalah seorang pembelajar yang tertarik pada teknologi, kreativitas, dan pengembangan website.
+      </p>
+
+      <p
+        data-id="Saat ini aku sedang mempelajari HTML, CSS, dan JavaScript untuk mengubah ide menjadi pengalaman digital yang menarik."
+        data-en="I am currently learning HTML, CSS, and JavaScript to turn ideas into engaging digital experiences.">
+        Saat ini aku sedang mempelajari HTML, CSS, dan JavaScript untuk mengubah ide menjadi pengalaman digital yang menarik.
+      </p>
+
+      <p
+        data-id="Bagiku, proses belajar adalah perjalanan yang tidak pernah selesai. Aku ingin terus berkembang dan menciptakan sesuatu yang bermanfaat."
+        data-en="To me, learning is a journey that never ends. I want to keep growing and creating something meaningful.">
+        Bagiku, proses belajar adalah perjalanan yang tidak pernah selesai. Aku ingin terus berkembang dan menciptakan sesuatu yang bermanfaat.
+      </p>
+
+      <div class="tag-list">
+        <span>Curiosity</span>
+        <span>Creativity</span>
+        <span>Technology</span>
+        <span>Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-heading reveal">
+    <h2>MY <span class="gradient">SKILLS</span></h2>
+    <p data-id="Teknologi yang sedang aku pelajari"
+       data-en="Technologies I am currently learning">
+       Teknologi yang sedang aku pelajari
+    </p>
+  </div>
+
+  <div class="skills reveal">
+
+    <div class="skill">
+      <div class="skill-label">
+        <span>HTML</span><span>Learning</span>
+      </div>
+      <div class="bar"><div class="fill" data-width="55%"></div></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-label">
+        <span>CSS</span><span>Learning</span>
+      </div>
+      <div class="bar"><div class="fill" data-width="40%"></div></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-label">
+        <span>JavaScript</span><span>Learning</span>
+      </div>
+      <div class="bar"><div class="fill" data-width="20%"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-heading reveal">
+    <h2>MY <span class="gradient">SERVICES</span></h2>
+    <p data-id="Bidang yang sedang aku kembangkan"
+       data-en="Services I am working towards offering">
+       Bidang yang sedang aku kembangkan
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card reveal">
+      <div class="card-icon">🌐</div>
+      <h3>Portfolio Website</h3>
+      <p data-id="Belajar membuat website portofolio personal yang responsif dan menarik."
+         data-en="Learning to build attractive and responsive personal portfolio websites.">
+         Belajar membuat website portofolio personal yang responsif dan menarik.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-icon">🖥️</div>
+      <h3>Landing Page</h3>
+      <p data-id="Mengembangkan halaman website sederhana untuk memperkenalkan produk atau layanan."
+         data-en="Developing simple landing pages to introduce products or services.">
+         Mengembangkan halaman website sederhana untuk memperkenalkan produk atau layanan.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-icon">🎨</div>
+      <h3>Web Customization</h3>
+      <p data-id="Mengeksplorasi desain dan penyesuaian tampilan website sesuai kebutuhan."
+         data-en="Exploring website design and customization based on different needs.">
+         Mengeksplorasi desain dan penyesuaian tampilan website sesuai kebutuhan.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-heading reveal">
+    <h2>LEARNING <span class="gradient">JOURNEY</span></h2>
+    <p data-id="Setiap langkah adalah bagian dari perkembangan"
+       data-en="Every step is part of my growth">
+       Setiap langkah adalah bagian dari perkembangan
+    </p>
+  </div>
+
+  <div class="journey reveal">
+
+    <div class="journey-item">
+      <h3>01 — HTML</h3>
+      <p data-id="Mengenal struktur dan elemen dasar website."
+         data-en="Understanding the structure and basic elements of websites.">
+         Mengenal struktur dan elemen dasar website.
+      </p>
+    </div>
+
+    <div class="journey-item">
+      <h3>02 — CSS</h3>
+      <p data-id="Belajar desain, warna, layout, dan responsivitas."
+         data-en="Learning design, colors, layouts, and responsive styling.">
+         Belajar desain, warna, layout, dan responsivitas.
+      </p>
+    </div>
+
+    <div class="journey-item">
+      <h3>03 — JavaScript</h3>
+      <p data-id="Mempelajari interaksi dan logika pemrograman."
+         data-en="Exploring interactions and programming logic.">
+         Mempelajari interaksi dan logika pemrograman.
+      </p>
+    </div>
+
+    <div class="journey-item">
+      <h3>04 — Real Projects</h3>
+      <p data-id="Membangun proyek nyata sebagai bukti kemampuan."
+         data-en="Building real projects to demonstrate my skills.">
+         Membangun proyek nyata sebagai bukti kemampuan.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-heading reveal">
+    <h2>MY <span class="gradient">PROJECTS</span></h2>
+    <p data-id="Karya dan eksperimen digital"
+       data-en="Digital creations and experiments">
+       Karya dan eksperimen digital
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card project-card reveal">
+      <div class="project-image">🌌</div>
+      <div class="project-info">
+        <h3>PITRA.UNIVERSE</h3>
+        <p data-id="Website portofolio personal bertema futuristik."
+           data-en="A futuristic personal portfolio website.">
+           Website portofolio personal bertema futuristik.
+        </p>
+        <span class="project-link">HTML · CSS · JavaScript</span>
+      </div>
+    </div>
+
+    <div class="card project-card reveal">
+      <div class="project-image">💻</div>
+      <div class="project-info">
+        <h3>Project 02</h3>
+        <p data-id="Proyek berikutnya akan ditampilkan di sini."
+           data-en="My next project will be displayed here.">
+           Proyek berikutnya akan ditampilkan di sini.
+        </p>
+        <span class="project-link">Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="card project-card reveal">
+      <div class="project-image">✨</div>
+      <div class="project-info">
+        <h3>Project 03</h3>
+        <p data-id="Tempat untuk karya digital selanjutnya."
+           data-en="A space for my next digital creation.">
+           Tempat untuk karya digital selanjutnya.
+        </p>
+        <span class="project-link">Coming Soon</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-heading reveal">
+    <h2>LET'S <span class="gradient">CONNECT</span></h2>
+    <p data-id="Mari terhubung dan berbagi ide"
+       data-en="Let's connect and share ideas">
+       Mari terhubung dan berbagi ide
+    </p>
+  </div>
+
+  <div class="contact-box reveal">
+    <h3 data-id="Setiap ide punya kemungkinan."
+        data-en="Every idea has a possibility.">
+        Setiap ide punya kemungkinan.
+    </h3>
+
+    <p data-id="Terima kasih sudah mengunjungi PITRA.UNIVERSE. Aku masih terus belajar, berkembang, dan membangun sesuatu yang baru."
+       data-en="Thank you for visiting PITRA.UNIVERSE. I am still learning, growing, and building something new.">
+       Terima kasih sudah mengunjungi PITRA.UNIVERSE. Aku masih terus belajar, berkembang, dan membangun sesuatu yang baru.
+    </p>
+
+    <div class="buttons" style="justify-content:center">
+      <a class="btn primary" href="mailto:emailkamu@example.com">
+        EMAIL ME ✉
+      </a>
+
+      <a class="btn secondary"
+         href="https://wa.me/628XXXXXXXXXX"
+         target="_blank">
+        WHATSAPP ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> PITRA.UNIVERSE
+  <br>
+  DREAM · CREATE · DISCOVER
+  <br>
+  <span data-id="Dibangun dengan rasa ingin tahu."
+        data-en="Built with curiosity.">
+        Dibangun dengan rasa ingin tahu.
+  </span>
+</footer>
+
+<script>
+
+// STARS
+const stars = document.getElementById("stars");
+
+for(let i=0; i<110; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+
+  const size = Math.random()*2.5+1;
+
+  star.style.width = size+"px";
+  star.style.height = size+"px";
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.animationDelay = Math.random()*4+"s";
+
+  stars.appendChild(star);
+}
+
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("nav").classList.remove("active");
+  });
+});
+
+// LANGUAGE
+let currentLanguage = "id";
+
+function changeLanguage() {
+  currentLanguage = currentLanguage === "id" ? "en" : "id";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-id]").forEach(element=>{
+    const value = element.dataset[currentLanguage];
+
+    if(value) element.textContent = value;
+  });
+}
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+
+      entry.target.querySelectorAll(".fill").forEach(bar=>{
+        bar.style.width = bar.dataset.width;
+      });
+
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+});
+
+// YEAR
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+
+
